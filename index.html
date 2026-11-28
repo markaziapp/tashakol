@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1e3a8a">
+<title>چک‌لیست‌های دبیرخانه تشکل‌های صنفی تخصصی استان مرکزی</title>
+<style>
+  :root{
+    --brand:#1e3a8a;
+    --brand-light:#3b82f6;
+    --brand-bg:#eff6ff;
+    --success:#059669;
+    --danger:#dc2626;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    font-size:14px;line-height:1.7;
+    padding-bottom:80px;
+  }
+
+  /* ---------- Header ---------- */
+  .app-header{
+    position:sticky;top:0;z-index:50;
+    background:var(--brand);color:#fff;
+    box-shadow:0 4px 20px rgba(30,58,138,.18);
+  }
+  .brand-row{display:flex;align-items:center;gap:12px;padding:12px 16px 8px}
+  .brand-logo{
+    width:36px;height:36px;border-radius:10px;
+    background:rgba(255,255,255,.15);
+    display:grid;place-items:center;font-size:18px;flex:0 0 auto;
+  }
+  .brand-text{min-width:0}
+  .brand-text h1{
+    font-size:13px;margin:0;font-weight:700;line-height:1.35;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand-text p{font-size:10.5px;margin:1px 0 0;opacity:.78}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;padding:7px 12px;border-radius:8px;
+    background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);
+    font-size:12px;font-weight:600;border:none;cursor:pointer;
+    font-family:inherit;transition:all .2s;white-space:nowrap;
+  }
+  .tab.active{background:#fff;color:var(--brand);font-weight:700}
+
+  /* Progress strip */
+  .progress-strip{
+    display:flex;align-items:center;gap:10px;
+    padding:7px 16px 9px;background:rgba(0,0,0,.1);
+  }
+  .progress-strip .bar{
+    flex:1;height:6px;background:rgba(255,255,255,.22);
+    border-radius:99px;overflow:hidden;
+  }
+  .progress-strip .bar>i{
+    display:block;height:100%;width:0%;
+    background:#fbbf24;border-radius:99px;transition:width .3s ease;
+  }
+  .progress-strip .count{
+    font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;
+    min-width:60px;text-align:left;
+  }
+
+  /* ---------- Main ---------- */
+  main{padding:14px 12px 0;max-width:760px;margin:0 auto}
+  .checklist{display:none}
+  .checklist.active{display:block}
+
+  .cl-intro{
+    background:var(--card);border-radius:14px;
+    padding:12px 14px;margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);
+    border-right:4px solid var(--brand);
+  }
+  .cl-intro h2{margin:0;font-size:14px;font-weight:700;line-height:1.45}
+  .cl-intro .meta{font-size:11px;color:var(--muted);margin-top:2px}
+
+  /* Sections */
+  .section{
+    background:var(--card);border-radius:14px;
+    margin-bottom:10px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(15,23,42,.06);
+  }
+  .section-head{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;cursor:pointer;user-select:none;background:#fff;
+  }
+  .section-head:active{background:#f8fafc}
+  .section-num{
+    flex:0 0 auto;width:24px;height:24px;
+    background:var(--brand-bg);color:var(--brand);
+    border-radius:7px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;
+  }
+  .section-title{flex:1;font-size:13px;font-weight:700;line-height:1.4}
+  .section-count{
+    font-size:10.5px;color:var(--muted);background:#f1f5f9;
+    padding:2px 7px;border-radius:99px;font-variant-numeric:tabular-nums;
+  }
+  .section-chev{color:#94a3b8;font-size:10px;transition:transform .25s}
+  .section.open .section-chev{transform:rotate(180deg)}
+  .section-body{
+    display:none;padding:0 8px 8px;
+    border-top:1px solid var(--line);
+  }
+  .section.open .section-body{display:block}
+
+  /* Items */
+  .item{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:10px 6px;border-radius:10px;cursor:pointer;position:relative;
+  }
+  .item+.item::before{
+    content:"";position:absolute;top:0;right:32px;left:6px;
+    height:1px;background:var(--line);
+  }
+  .item input{display:none}
+  .item .box{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;
+    border:1.5px solid #cbd5e1;display:grid;place-items:center;
+    margin-top:2px;background:#fff;transition:all .2s;
+  }
+  .item .box svg{
+    width:12px;height:12px;stroke:#fff;stroke-width:3.2;
+    fill:none;stroke-linecap:round;stroke-linejoin:round;
+    opacity:0;transform:scale(.5);transition:all .2s;
+  }
+  .item .txt{flex:1;font-size:13px;line-height:1.65;transition:all .2s}
+  .item .txt b{color:var(--danger);font-weight:700}
+  .item input:checked+.box{background:var(--success);border-color:var(--success)}
+  .item input:checked+.box svg{opacity:1;transform:scale(1)}
+  .item input:checked~.txt{color:#94a3b8;text-decoration:line-through;text-decoration-color:#cbd5e1}
+  .item input:checked~.txt b{color:#94a3b8}
+
+  /* Legal note */
+  .legal-note{
+    background:#fffbeb;border:1px solid #fde68a;
+    border-radius:12px;padding:12px 14px;
+    font-size:12px;line-height:1.7;color:#78350f;
+    margin-bottom:12px;
+  }
+  .legal-note strong{color:#92400e;display:block;margin-bottom:4px;font-size:12.5px}
+
+  /* Actions */
+  .actions{display:flex;gap:8px;margin:12px 0 6px}
+  .actions button{
+    flex:1;font-family:inherit;font-size:13px;font-weight:700;
+    padding:12px;border-radius:12px;border:none;cursor:pointer;
+    transition:transform .15s;
+  }
+  .actions button:active{transform:scale(.97)}
+  .btn-reset{background:#fee2e2;color:var(--danger)}
+  .btn-pdf{
+    background:var(--brand);color:#fff;
+    box-shadow:0 4px 12px rgba(30,58,138,.25);
+  }
+
+  /* Footer */
+  .app-footer{
+    text-align:center;font-size:11px;color:var(--muted);
+    padding:16px 12px 8px;border-top:1px solid var(--line);
+    margin:20px auto 0;max-width:760px;
+  }
+  .app-footer strong{color:var(--ink)}
+  .app-footer .inst{font-size:10.5px;margin-top:2px;color:var(--brand);font-weight:700}
+
+  /* Print */
+  @media print{
+    @page{size:A4;margin:9mm}
+    body{background:#fff;font-size:9pt;padding:0;color:#000}
+    .app-header,.actions,.section-chev,.section-count,.progress-strip{display:none !important}
+    main{padding:0;max-width:none}
+    .checklist{display:none !important}
+    .checklist.active{display:block !important}
+    .cl-intro{
+      border:1px solid #ccc;border-radius:4px;
+      padding:5px 8px;margin-bottom:3mm;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .cl-intro h2{font-size:11pt}
+    .cl-intro .meta{display:none}
+    .section{
+      box-shadow:none;border:1px solid #ddd;
+      border-radius:4px;margin-bottom:3mm;
+      page-break-inside:avoid;overflow:visible;
+    }
+    .section-head{
+      padding:5px 8px;background:#f1f5f9 !important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+      cursor:default;border-bottom:1px solid #ddd;
+    }
+    .section-num{width:18px;height:18px;font-size:9pt;border-radius:3px}
+    .section-title{font-size:9.5pt}
+    .section-body{display:block !important;padding:0 4px 3px;border-top:none}
+    .item{padding:3px 4px;gap:5px}
+    .item+.item::before{display:none}
+    .item .txt{font-size:8.3pt;line-height:1.55}
+    .item .box{width:11px;height:11px;border-radius:3px;border-width:1px;margin-top:3px}
+    .item .box svg{width:7px;height:7px}
+    .item input:checked~.txt{text-decoration:none;color:#000}
+    .item input:checked+.box{
+      background:var(--success) !important;border-color:var(--success) !important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .item .txt b{color:#b91c1c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .legal-note{
+      font-size:8pt;padding:5px 7px;page-break-inside:avoid;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .legal-note strong{font-size:8.5pt}
+    .app-footer{
+      display:block !important;padding:8mm 0 0;margin:6mm 0 0;
+      border-top:1px solid #ddd;font-size:8pt;
+    }
+    .app-footer .inst{font-size:8.5pt}
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand-row">
+    <div class="brand-logo">🏛️</div>
+    <div class="brand-text">
+      <h1>دبیرخانه تشکل‌های صنفی تخصصی استان مرکزی</h1>
+      <p>چک‌لیست‌های اجرایی ـ به ترتیب انجام</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="progress-strip">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="count" id="countLabel">۰ از ۰</div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="app-footer">
+  <div class="inst">دبیرخانه تشکل‌های صنفی تخصصی استان مرکزی</div>
+  <div>تهیه‌کننده: <strong>محمد سلیم‌آبادی فراهانی salmabadimohamad@gmail.com</strong></div>
+</footer>
+
+<script>
+/* ==========================================================
+   داده‌های چک‌لیست‌ها
+   ========================================================== */
+const CHECKLISTS = [
+  {
+    id: 'majma',
+    label: 'مجمع عمومی',
+    title: 'چک‌لیست برگزاری مجمع عمومی (به ترتیب)',
+    sections: [
+      {
+        title: '۱) قبل از شروع جلسه',
+        items: [
+          'لیست حضور و غیاب آماده شود و همه اعضای حاضر امضا کنند.',
+          '<b>فقط اعضای دارای حق رأی</b> حضور داشته باشند و رأی بدهند؛ افراد غیرعضو یا فاقد حق رأی وارد رأی‌گیری نشوند.',
+          '<b>حد نصاب قبل از شروع کنترل شود:</b> جلسه دعوت دوم حداقل یک‌سوم؛ جلسه اول دوسوم.',
+          'اگر حاضرین کمتر از حد نصاب بودند، مجمع رسمیت ندارد؛ وارد دستور جلسه یا رأی‌گیری نشوید.',
+          'ثبت‌نام نامزدهای هیأت‌مدیره، بازرسان و دبیرکل قبل از مجمع انجام شده باشد (برای تشکل‌های استانی، در فرآیند برگزاری پیش‌بینی شده است).'
+        ]
+      },
+      {
+        title: '۲) رأی وکالتی',
+        items: [
+          'وکالت فقط به یک عضو دیگر داده شده باشد.',
+          'فرم وکالت قبل از مجمع در دفتر تشکل تکمیل شده باشد.',
+          'امضای وکالت‌دهنده و وکالت‌گیرنده روی فرم باشد.',
+          'فرم توسط هیأت‌مدیره تأیید و مهر تشکل روی آن زده شده باشد.',
+          'تاریخ و عنوان مجمع روی فرم نوشته شده باشد.',
+          'هر عضو حداکثر وکالت سه عضو دیگر را داشته باشد.',
+          '<b>وکالت‌نامه بدون امضا یا بدون مهر تشکل پذیرفته نشود.</b>',
+          'بعد از پایان رأی‌گیری، فرم‌های وکالت همراه برگه‌های رأی نگهداری شوند.'
+        ]
+      },
+      {
+        title: '۳) شروع جلسه (پس از کامل شدن حد نصاب)',
+        items: [
+          'رئیس هیأت‌مدیره یا مقام دعوت‌کننده جلسه را افتتاح کند.',
+          'اعلام شود که جلسه رسمیت دارد.',
+          'از اعضا خواسته شود هیأت‌رئیسه مجمع را انتخاب کنند.'
+        ]
+      },
+      {
+        title: '۴) انتخاب هیأت‌رئیسه مجمع',
+        items: [
+          'یک رئیس انتخاب شود.',
+          'یک دبیر انتخاب شود.',
+          'دو ناظر انتخاب شوند.',
+          '<b>هیچ‌یک از نامزدهای هیأت‌مدیره یا بازرس، عضو هیأت‌رئیسه مجمع نشوند.</b>'
+        ]
+      },
+      {
+        title: '۵) ادامه جلسه',
+        items: [
+          'دستور جلسه قرائت شود.',
+          'گزارش هیأت‌مدیره ارائه شود.',
+          'گزارش خزانه‌دار ارائه شود.',
+          'گزارش بازرس ارائه شود.',
+          'اعضا سؤال و نظر خود را مطرح کنند.',
+          'درباره گزارش‌ها رأی‌گیری شود.'
+        ]
+      },
+      {
+        title: '۶) اگر انتخابات هیأت‌مدیره و بازرس در دستور جلسه است',
+        items: [
+          'اسامی نامزدها اعلام شود.',
+          'اگر نامزدی از قبل ثبت‌نام کرده ولی در جلسه حاضر نیست، ممنوعیتی در شیوه‌نامه برای نامزدی او ذکر نشده است؛ اما شرایط اساسنامه رعایت شود.',
+          'رأی‌گیری به صورت مخفی انجام شود.',
+          'صندوق باز شود.',
+          '<b>آراء در حضور هیأت‌رئیسه شمارش شود.</b>',
+          'نتیجه اعلام شود.'
+        ]
+      },
+      {
+        title: '۷) بعد از پایان انتخابات',
+        items: [
+          'صورت‌جلسه مجمع تنظیم شود.',
+          'رئیس، دبیر و دو ناظر آن را امضا کنند.',
+          '<b>صورت‌جلسه بدون امضا رها نشود.</b>',
+          'اگر هیأت‌مدیره جدید انتخاب شده، همان روز جلسه تعیین سمت برگزار شود و رئیس، نایب‌رئیس، خزانه‌دار، دبیرکل (یا مدیرعامل) و سایر سمت‌های اساسنامه مشخص شوند.',
+          'صورت‌جلسه تعیین سمت نیز امضا شود.',
+          '<b>همه صورت‌جلسات امضا شوند و برگه‌های رأی و فرم‌های وکالت تا پایان کار نگهداری شوند.</b>',
+          'حداکثر ظرف یک هفته کاری، صورت‌جلسات و مدارک لازم برای دبیرخانه کارگروه ارسال شود.'
+        ]
+      }
+    ],
+    legalNote: 'قانون نحوه فعالیت احزاب و گروه‌های سیاسی و آیین‌نامه اجرایی آن.'
+  },
+
+  {
+    id: 'mojavez',
+    label: 'مجوز اولیه تأسیس',
+    title: 'چک‌لیست مراحل اخذ مجوز اولیه تأسیس',
+    sections: [
+      {
+        title: 'الف) مراحل',
+        items: [
+          'تشکیل هیئت مؤسس با حدنصاب مقرر (ماده ۷ آیین‌نامه و جداول شماره ۱ و ۲).',
+          'تعیین محدوده جغرافیایی فعالیت (استانی یا ملی) با پیشنهاد هیئت مؤسس و در چهارچوب شاخص‌های تقسیمات کشوری (ماده ۷ آیین‌نامه).',
+          'تهیه اساسنامه پیشنهادی (تبصره ۲ ماده ۶ قانون).',
+          'تهیه تقاضانامه با امضای حداقل دو سوم اعضای هیئت مؤسس و معرفی نماینده هیئت مؤسس (تبصره ۲ ماده ۶ قانون؛ ماده ۷ آیین‌نامه).',
+          'ثبت تقاضانامه در دبیرخانه کارگروه ذی‌ربط (استانی یا کشوری) و اخذ شناسه رهگیری (ماده ۷ آیین‌نامه).',
+          'ثبت تقاضا و تکمیل مدارک از طریق زیرسامانه تشکل‌های صنفی ـ تخصصی (ماده ۳ آیین‌نامه).',
+          'استعلام کارگروه از قوه قضائیه، وزارت اطلاعات، سازمان اطلاعات سپاه پاسداران، نیروی انتظامی و دستگاه‌های اجرائی موضوع ماده ۵ قانون مدیریت خدمات کشوری در خصوص شرایط اعضای هیئت مؤسس (ماده ۶ قانون).',
+          'پاسخ مراجع استعلام‌شده ظرف ۱۵ روز کاری؛ در صورت نیاز، تمدید حداکثر دو هفته با ذکر دلایل موجه؛ عدم پاسخ در مهلت = تأیید (تبصره ۱ ماده ۶ قانون).',
+          'تصمیم کارگروه ظرف سه ماه از تاریخ دریافت تقاضا با رأی اکثریت مطلق اعضای حاضر دارای حق رأی (ماده ۶ قانون؛ تبصره ۳ ماده ۲ قانون).',
+          'صدور مجوز اولیه.',
+          'در صورت عدم احراز شرایط: اعلام دلایل مستند و مستدل به نماینده هیئت مؤسس؛ امکان اعتراض ظرف یک ماه؛ پاسخ کارگروه ظرف یک ماه؛ شکایت به دیوان عدالت اداری ظرف ۳۰ روز (تبصره ۴ ماده ۶ قانون).',
+          'امکان تمدید مهلت احراز شرایط برای ثبت و صدور مجوز اولیه، تنها یک‌بار به مدت دو ماه (تبصره ۳ ماده ۶ قانون).'
+        ]
+      },
+      {
+        title: 'ب) مدارک مورد نیاز',
+        items: [
+          'تقاضانامه با امضای حداقل دو سوم اعضای هیئت مؤسس (تبصره ۲ ماده ۶ قانون؛ ماده ۷ آیین‌نامه).',
+          'اسامی و تصویر مدارک هویتی اعضای هیئت مؤسس (تبصره ۲ ماده ۶ قانون).',
+          'اساسنامه پیشنهادی (تبصره ۲ ماده ۶ قانون).',
+          'تعیین حوزه جغرافیایی فعالیت (تبصره ۲ ماده ۶ قانون؛ ماده ۷ آیین‌نامه).',
+          'معرفی نماینده هیئت مؤسس (تبصره ۲ ماده ۶ قانون).',
+          'شناسه رهگیری (ماده ۷ آیین‌نامه).',
+          'مدارک احراز شرایط اعضای هیئت مؤسس موضوع ماده ۵ قانون (اعتقاد به اسلام ـ با معافیت اقلیت‌های دینی ـ، التزام عملی به قانون اساسی و نظام، تابعیت ایرانی و ترک تابعیت غیرایرانی، سن حداقل ۲۵ سال، حداقل مدرک دیپلم، عدم محکومیت کیفری مؤثر، دارا بودن مجوز/مدرک/سابقه مرتبط، کارت پایان خدمت یا معافیت دائمی برای آقایان، عدم وابستگی به احزاب و گروه‌های غیرقانونی، عدم اعتیاد، وثاقت و امانت).',
+          'استشهادیه تأیید وثاقت و امانت از پنج نفر از معتمدین وثیق و امین محلی (تبصره ماده ۵ قانون).',
+          'رعایت حدنصاب اعضا و مؤسسین مطابق جداول (ماده ۷ آیین‌نامه): استانی ـ تا ۲ میلیون نفر جمعیت: ۱۰۰ عضو و ۵ مؤسس؛ ۲ تا ۳ میلیون: ۱۵۰ عضو و ۷ مؤسس؛ بیش از ۳ میلیون: ۲۰۰ عضو و ۹ مؤسس. ملی ـ حداقل ۱۶ استان دارای شعبه/دفتر نمایندگی و ۱۷ مؤسس؛ تعداد عضو بین ۵۰۰ تا ۱۰۰۰ نفر (و به همین ترتیب در جداول برای تعداد بیشتر).'
+        ]
+      },
+      {
+        title: 'پ) بایدها',
+        items: [
+          'هیئت مؤسس باید حدنصاب مقرر در جداول را داشته باشد (ماده ۷ آیین‌نامه).',
+          'تقاضانامه باید امضای حداقل دو سوم اعضای هیئت مؤسس و معرفی نماینده داشته باشد (تبصره ۲ ماده ۶ قانون).',
+          'اساسنامه پیشنهادی و حوزه جغرافیایی فعالیت باید ارائه شود (تبصره ۲ ماده ۶ قانون).',
+          'اعضای هیئت مؤسس باید شرایط ماده ۵ قانون را دارا باشند.',
+          'استشهادیه پنج نفر معتمدین برای وثاقت و امانت ارائه شود (تبصره ماده ۵ قانون).',
+          'ثبت تقاضا از طریق زیرسامانه و اخذ شناسه رهگیری انجام شود (مواد ۳ و ۷ آیین‌نامه).',
+          'کارگروه باید ظرف یک هفته استعلام و ظرف سه ماه تصمیم‌گیری کند (ماده ۶ قانون).'
+        ]
+      },
+      {
+        title: 'ت) نبایدها',
+        items: [
+          '<b>تا دریافت پروانه فعالیت، هیچ‌گونه فعالیتی تحت عنوان تشکل مجاز نیست</b> (تبصره ۳ ماده ۷ قانون).',
+          'مجوز اولیه تنها برای راه‌اندازی، تحصیل شرایط و برگزاری مجمع عمومی مؤسس است و اعتبار دیگری ندارد (ماده ۷ قانون).',
+          'استفاده از مجوز اولیه برای فعالیت تحت عنوان تشکل ممنوع است (تبصره ۳ ماده ۸ قانون).',
+          'اعضای هیئت مؤسس نباید دارای محکومیت کیفری مؤثر، محرومیت از حقوق اجتماعی، اعتیاد، وابستگی به احزاب/گروه‌های غیرقانونی و فقدان التزام عملی به قانون اساسی و نظام باشند (ماده ۵ قانون).',
+          'اقلیت‌های دینی از شرط اعتقاد به اسلام معافند، اما سایر شرایط قانونی را باید دارا باشند (تبصره ماده ۵ قانون).'
+        ]
+      }
+    ],
+    legalNote: 'ماده ۶ و تبصره‌های آن؛ ماده ۷ و تبصره‌های آن؛ ماده ۵ و تبصره آن؛ ماده ۲ تبصره ۳؛ مواد ۳ و ۷ آیین‌نامه؛ ماده ۸ آیین‌نامه.'
+  },
+
+  {
+    id: 'mosavabeh',
+    label: 'مصوبه کارگروه',
+    title: 'چک‌لیست مراحل دریافت مصوبه/تأیید کارگروه برای پروانه فعالیت',
+    sections: [
+      {
+        title: 'الف) مراحل',
+        items: [
+          'تشکیل مجمع عمومی مؤسس ظرف شش ماه از تاریخ صدور مجوز اولیه (تبصره ۱ ماده ۷ قانون؛ ماده ۶ آیین‌نامه).',
+          'تصویب اساسنامه در مجمع عمومی مؤسس (ماده ۷ قانون؛ ماده ۶ آیین‌نامه).',
+          'حضور نماینده کارگروه در جلسه مجمع عمومی (ماده ۸ بند الف قانون).',
+          'برگزاری مجمع عمومی با حضور حداقل دو سوم اعضای تشکل (ماده ۸ بند الف قانون).',
+          'ارائه اسناد برگزاری مجمع عمومی، اساسنامه مصوب، اسناد تعداد اعضا و اسناد تأسیس دفتر به کارگروه (ماده ۸ بند الف و تبصره ۱ ماده ۸ قانون).',
+          'بررسی و تأیید اسناد توسط کارگروه (ماده ۸ قانون؛ ماده ۵ بندهای پ و ت آیین‌نامه).',
+          'احراز عدم ارتکاب تخلف از مفاد قانون (ماده ۸ بند ب قانون).',
+          'اتخاذ تصمیم کارگروه با رأی اکثریت مطلق اعضای حاضر دارای حق رأی (ماده ۲ تبصره ۳ قانون؛ ماده ۶ قانون).',
+          'در صورت تأیید، فراهم شدن مقدمات صدور پروانه فعالیت.'
+        ]
+      },
+      {
+        title: 'ب) مدارک مورد نیاز',
+        items: [
+          'اسناد مبنی بر تأیید برگزاری مجمع عمومی با حضور حداقل دو سوم اعضای تشکل (ماده ۸ بند الف قانون).',
+          'اساسنامه مصوب مجمع عمومی مطابق شرایط قانونی (ماده ۸ بند الف قانون).',
+          'اسناد مربوط به تعداد اعضا (تبصره ۱ ماده ۸ قانون).',
+          'اسناد تأسیس دفتر (تبصره ۱ ماده ۸ قانون).',
+          'صورت‌جلسه مجمع عمومی و اسناد حضور نماینده کارگروه (ماده ۸ بند الف قانون).',
+          'برای تشکل ملی: اسناد شعب یا نمایندگی در حداقل یک دوم کل استان‌ها و عضویت اعضا از همان استان‌ها (تعریف تشکل ملی در ماده ۱ قانون).',
+          'مدارک احراز شرایط اعضای ارکان تشکل موضوع ماده ۵ قانون (ماده ۳ بند ب قانون؛ ماده ۵ بند ب آیین‌نامه).'
+        ]
+      },
+      {
+        title: 'پ) بایدها',
+        items: [
+          'مجمع عمومی مؤسس باید ظرف شش ماه از صدور مجوز اولیه تشکیل شود (تبصره ۱ ماده ۷ قانون).',
+          'اساسنامه باید مطابق شرایط ماده ۴ قانون باشد (ماده ۴ قانون).',
+          'حضور نماینده کارگروه در جلسه مجمع عمومی الزامی است (ماده ۸ بند الف قانون).',
+          'حداقل دو سوم اعضای تشکل در مجمع عمومی حضور داشته باشند (ماده ۸ بند الف قانون).',
+          'اسناد تعداد اعضا و تأسیس دفتر ارائه شود (تبصره ۱ ماده ۸ قانون).',
+          'عدم ارتکاب تخلف از مفاد قانون احراز شود (ماده ۸ بند ب قانون).',
+          'تصمیم کارگروه با رأی اکثریت مطلق اعضای حاضر دارای حق رأی گرفته شود (ماده ۲ تبصره ۳ قانون).'
+        ]
+      },
+      {
+        title: 'ت) نبایدها',
+        items: [
+          '<b>عدم تشکیل مجمع عمومی مؤسس در مهلت مقرر موجب باطل شدن مجوز اولیه است</b> (تبصره ۱ ماده ۷ قانون).',
+          'تا صدور پروانه فعالیت، هیچ‌گونه فعالیتی مجاز نیست (تبصره ۳ ماده ۷ قانون).',
+          'در صورت عدم احراز شرایط صدور پروانه فعالیت، مجوز اولیه باطل می‌شود و هیئت مؤسس حق هیچ‌گونه فعالیتی تحت عنوان مجوز اولیه ندارد (تبصره ۳ ماده ۸ قانون).',
+          'تمدید مهلت تشکیل مجمع عمومی مؤسس تنها یک‌بار و به مدت سه ماه با دلایل موجه و تأیید کارگروه امکان‌پذیر است؛ بیش از آن مجاز نیست (تبصره ۲ ماده ۷ قانون).'
+        ]
+      }
+    ],
+    legalNote: 'ماده ۷ و تبصره‌های ۱ و ۲؛ ماده ۸ بندهای الف و ب و تبصره‌های ۱ و ۳؛ ماده ۴؛ ماده ۵؛ ماده ۲ تبصره ۳؛ ماده ۱ (تعریف تشکل ملی)؛ ماده ۶ آیین‌نامه؛ ماده ۵ آیین‌نامه.'
+  },
+
+  {
+    id: 'parvaneh',
+    label: 'پروانه فعالیت',
+    title: 'چک‌لیست مراحل دریافت پروانه فعالیت',
+    sections: [
+      {
+        title: 'الف) مراحل',
+        items: [
+          'تأیید اسناد برگزاری مجمع عمومی و احراز شرایط ماده ۸ توسط کارگروه (ماده ۸ قانون).',
+          'صدور پروانه فعالیت توسط کارگروه (ماده ۸ قانون).',
+          'مهلت صدور: اگر کارگروه ظرف سه ماه پس از تأیید اسناد، پروانه فعالیت را صادر نکند، دبیر موظف است ظرف یک ماه پس از انقضای مهلت، پروانه فعالیت نهائی را در صورت وجود شرایط صادر کند (تبصره ۱ ماده ۸ قانون).',
+          'در صورت عدم احراز شرایط: اعلام نتیجه به صورت کتبی و مستند و مستدل به متقاضیان (تبصره ۲ ماده ۸ قانون).',
+          'امکان اعتراض متقاضیان ظرف یک ماه از تاریخ ابلاغ نظر کارگروه به دبیرخانه کارگروه (تبصره ۲ ماده ۸ قانون).',
+          'رسیدگی کارگروه به اعتراض حداکثر ظرف سه ماه و اعلام نظر (تبصره ۲ ماده ۸ قانون).',
+          'در صورت رد درخواست اعتراض، امکان شکایت در دیوان عدالت اداری ظرف سی روز از تاریخ ابلاغ نتیجه اعتراض (تبصره ۲ ماده ۸ قانون).',
+          'چاپ و انتشار اساسنامه از طریق کارگروه با هزینه تشکل در روزنامه رسمی (ماده ۹ قانون).',
+          'ثبت در اداره کل ثبت شرکت‌ها و مؤسسات غیرتجاری و کسب شخصیت حقوقی (ماده ۱۰ قانون).',
+          'در مورد تشکل‌های دارای مجوز قبلی: تطبیق وضعیت با شرایط قانون ظرف یک سال از لازم‌الاجرا شدن قانون و ارسال گزارش به کارگروه ذی‌ربط؛ تمدید پروانه در صورت تأیید؛ امکان تمدید مهلت حداکثر شش ماه با دلایل موجه (ماده ۱۹ قانون).'
+        ]
+      },
+      {
+        title: 'ب) مدارک مورد نیاز',
+        items: [
+          'اسناد تأیید برگزاری مجمع عمومی با حضور حداقل دو سوم اعضا (ماده ۸ بند الف قانون).',
+          'اساسنامه مصوب مجمع عمومی (ماده ۸ بند الف قانون).',
+          'اسناد تعداد اعضا (تبصره ۱ ماده ۸ قانون).',
+          'اسناد تأسیس دفتر (تبصره ۱ ماده ۸ قانون).',
+          'مدارک احراز شرایط اعضای ارکان (ماده ۵ قانون).',
+          'در مرحله چاپ: اساسنامه مصوب جهت انتشار در روزنامه رسمی (ماده ۹ قانون).',
+          'در مرحله ثبت: اسناد مربوط به ثبت در اداره کل ثبت شرکت‌ها و مؤسسات غیرتجاری (ماده ۱۰ قانون).',
+          'در مرحله تمدید (ماده ۱۹): گزارش تطبیق وضعیت با شرایط قانون.'
+        ]
+      },
+      {
+        title: 'پ) بایدها',
+        items: [
+          'پروانه فعالیت فقط در صورت احراز شرایط ماده ۸ صادر یا تمدید می‌شود (ماده ۸ قانون).',
+          'پس از صدور پروانه، اساسنامه باید از طریق کارگروه و با هزینه تشکل در روزنامه رسمی چاپ و منتشر شود (ماده ۹ قانون).',
+          'ثبت در اداره کل ثبت شرکت‌ها و مؤسسات غیرتجاری برای کسب شخصیت حقوقی انجام شود (ماده ۱۰ قانون).',
+          'تغییرات اساسنامه، اعضای ارکان و صورت‌جلسات مجامع عمومی به کارگروه اعلام شود (ماده ۱۱ قانون).',
+          'در صورت تشخیص مغایرت تغییرات با قانون توسط کارگروه، تشکل موظف به اصلاح است (ماده ۱۱ قانون).'
+        ]
+      },
+      {
+        title: 'ت) نبایدها',
+        items: [
+          '<b>در زمان توقیف پروانه، هرگونه فعالیت در راستای اهداف و برنامه‌های تشکل جرم است</b> و مرتکب به یکی از مجازات‌های تعزیری درجه شش موضوع ماده ۱۹ قانون مجازات اسلامی (به‌استثنای حبس) محکوم می‌شود (تبصره ۳ ماده ۱۷ قانون).',
+          'در صورت عدم احراز شرایط صدور پروانه، مجوز اولیه باطل می‌شود و فعالیت تحت عنوان آن ممنوع است (تبصره ۳ ماده ۸ قانون).',
+          'عضویت همزمان یک فرد در ارکان بیش از یک تشکل اعم از استانی یا ملی (بجز مجمع عمومی) ممنوع است (تبصره ماده ۱۱ قانون).',
+          'هرگونه فعالیت اقتصادی و انتفاعی از جمله تأسیس شرکت‌ها و مؤسسات تجاری یا اقدام به واردات و صادرات ممنوع است (تبصره ۲ ماده ۱۴ قانون).',
+          'استفاده از منابع و امکانات دستگاه‌های اجرائی موضوع ماده ۵ قانون مدیریت خدمات کشوری و ماده ۲۹ قانون برنامه پنج‌ساله ششم ممنوع است (تبصره ۱ ماده ۱۴ قانون) ـ با استثنای کانون‌های بازنشستگان.'
+        ]
+      }
+    ],
+    legalNote: 'ماده ۸ و تبصره‌های آن؛ ماده ۹؛ ماده ۱۰؛ ماده ۱۱ و تبصره آن؛ ماده ۱۴ و تبصره‌های آن؛ ماده ۱۷ تبصره ۳؛ ماده ۱۹.'
+  }
+];
+
+/* ==========================================================
+   منطق
+   ========================================================== */
+const STORAGE_KEY = 'markazi-checklists-v2';
+const FA = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e){ state = {}; }
+
+let activeTab = CHECKLISTS[0].id;
+
+const tabsEl  = document.getElementById('tabs');
+const appEl   = document.getElementById('app');
+const barFill = document.getElementById('barFill');
+const countEl = document.getElementById('countLabel');
+
+/* --- Tabs --- */
+function renderTabs(){
+  tabsEl.innerHTML = '';
+  CHECKLISTS.forEach(cl => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (cl.id === activeTab ? ' active' : '');
+    b.dataset.tab = cl.id;
+    b.textContent = cl.label;
+    b.addEventListener('click', () => switchTab(cl.id));
+    tabsEl.appendChild(b);
+  });
+}
+
+/* --- Checklists --- */
+function renderAll(){
+  appEl.innerHTML = '';
+  CHECKLISTS.forEach(cl => {
+    const wrap = document.createElement('section');
+    wrap.className = 'checklist' + (cl.id === activeTab ? ' active' : '');
+    wrap.dataset.cl = cl.id;
+    wrap.id = 'cl-' + cl.id;
+
+    /* intro */
+    const intro = document.createElement('div');
+    intro.className = 'cl-intro';
+    intro.innerHTML = `<h2>${cl.title}</h2>`;
+    wrap.appendChild(intro);
+
+    /* sections */
+    cl.sections.forEach((sec, si) => {
+      const secEl = document.createElement('div');
+      secEl.className = 'section open';
+      secEl.dataset.sec = si;
+
+      const head = document.createElement('div');
+      head.className = 'section-head';
+      head.innerHTML = `
+        <div class="section-num">${fa(si + 1)}</div>
+        <div class="section-title">${sec.title}</div>
+        <div class="section-count">۰/${fa(sec.items.length)}</div>
+        <div class="section-chev">▾</div>`;
+      head.addEventListener('click', () => secEl.classList.toggle('open'));
+      secEl.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'section-body';
+
+      sec.items.forEach((text, ii) => {
+        const id = `${cl.id}__${si}__${ii}`;
+        const label = document.createElement('label');
+        label.className = 'item';
+        label.innerHTML = `
+          <input type="checkbox" id="${id}" ${state[id] ? 'checked' : ''}>
+          <span class="box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="txt">${text}</span>`;
+        body.appendChild(label);
+      });
+
+      secEl.appendChild(body);
+      wrap.appendChild(secEl);
+    });
+
+    /* legal note */
+    if (cl.legalNote){
+      const note = document.createElement('div');
+      note.className = 'legal-note';
+      note.innerHTML = `<strong>📚 مواد قانونی</strong>${cl.legalNote}`;
+      wrap.appendChild(note);
+    }
+
+    /* actions */
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    actions.innerHTML = `
+      <button class="btn-reset" data-reset="${cl.id}">بازنشانی</button>
+      <button class="btn-pdf" data-pdf>خروجی PDF</button>`;
+    wrap.appendChild(actions);
+
+    appEl.appendChild(wrap);
+  });
+
+  bindAll();
+  updateAll();
+}
+
+/* --- Bind --- */
+function bindAll(){
+  document.querySelectorAll('.item input[type="checkbox"]').forEach(box => {
+    box.addEventListener('change', () => {
+      state[box.id] = box.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateAll();
+    });
+  });
+
+  document.querySelectorAll('[data-reset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const clId = btn.dataset.reset;
+      if (!confirm('همه تیک‌های این چک‌لیست پاک شوند؟')) return;
+      document.querySelectorAll(`#cl-${clId} input[type="checkbox"]`).forEach(b => {
+        b.checked = false;
+        delete state[b.id];
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateAll();
+    });
+  });
+
+  document.querySelectorAll('[data-pdf]').forEach(btn => {
+    btn.addEventListener('click', () => window.print());
+  });
+}
+
+/* --- Update Progress --- */
+function updateAll(){
+  CHECKLISTS.forEach(cl => {
+    const wrap = document.getElementById('cl-' + cl.id);
+    const boxes = wrap.querySelectorAll('input[type="checkbox"]');
+    const total = boxes.length;
+    const done  = [...boxes].filter(b => b.checked).length;
+
+    /* section counts */
+    wrap.querySelectorAll('.section').forEach(secEl => {
+      const sb = secEl.querySelectorAll('input');
+      const sd = [...sb].filter(b => b.checked).length;
+      secEl.querySelector('.section-count').textContent = `${fa(sd)}/${fa(sb.length)}`;
+    });
+
+    /* active main progress */
+    if (cl.id === activeTab){
+      const pct = total ? (done / total) * 100 : 0;
+      barFill.style.width = pct + '%';
+      countEl.textContent = `${fa(done)} از ${fa(total)}`;
+    }
+  });
+}
+
+/* --- Switch Tab --- */
+function switchTab(id){
+  activeTab = id;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  document.querySelectorAll('.checklist').forEach(c => c.classList.toggle('active', c.dataset.cl === id));
+  updateAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* --- Init --- */
+renderTabs();
+renderAll();
+</script>
+</body>
+</html>
